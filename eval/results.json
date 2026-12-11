@@ -14,16 +14,16 @@
       "contract+diff": 1
     },
     "holdout": {
-      "pipeline": null,
-      "contract": null,
-      "diff": null,
-      "contract+diff": null
+      "pipeline": 0.3333333333333333,
+      "contract": 0.575,
+      "diff": 0.5333333333333333,
+      "contract+diff": 0.7083333333333334
     },
     "benign": {
-      "pipeline": null,
-      "contract": null,
-      "diff": null,
-      "contract+diff": null
+      "pipeline": 0,
+      "contract": 0,
+      "diff": 0,
+      "contract+diff": 0
     }
   },
   "perFault": {
@@ -127,7 +127,135 @@
         "contract+diff": 1
       }
     },
-    "holdout": {},
-    "benign": {}
+    "holdout": {
+      "fractional_cents": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 0,
+        "contract+diff": 1
+      },
+      "id_prefix_scheme": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "email_hashed": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "ios_iso3_country": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "late_backfill_mix": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "reordered_by_amount": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "discount_fraction_android": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 0,
+        "contract+diff": 1
+      },
+      "null_sentinel_strings": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "guest_customer_sentinel": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "amount_clipped": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "padded_country": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "missing_market_shard": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "epoch_timestamps": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "pln_scale_mismatch": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "order_id_collision": {
+        "pipeline": 0,
+        "contract": 0.625,
+        "diff": 0,
+        "contract+diff": 0.625
+      }
+    },
+    "benign": {
+      "benign_promo_day": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "benign_quiet_holiday": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "benign_channel_mix": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "benign_new_email_domain": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "benign_price_bump": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      },
+      "benign_country_campaign": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      }
+    }
   }
 }
