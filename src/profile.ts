@@ -169,7 +169,7 @@ export async function profileDataset(engine: Engine, dataset: string): Promise<P
 }
 
 const fmt = (n: number | string | undefined) =>
-  n === undefined ? "–" : typeof n === "string" ? n : Math.abs(n) >= 1e6 || (n !== 0 && Math.abs(n) < 1e-3) ? n.toExponential(3) : +n.toFixed(4) + "";
+  n === undefined ? "–" : typeof n === "string" ? n : Math.abs(n) >= 1e12 || (n !== 0 && Math.abs(n) < 1e-3) ? n.toExponential(3) : +n.toFixed(4) + "";
 const pct = (x: number) => `${+(x * 100).toFixed(2)}%`;
 
 /** Compact, agent-readable profile: one block per column. */

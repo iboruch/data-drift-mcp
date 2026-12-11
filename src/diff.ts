@@ -13,6 +13,16 @@ const pct = (x: number) => `${+(x * 100).toFixed(2)}%`;
 const isNum = (c: ColumnProfile) => c.kind === "integer" || c.kind === "float";
 const r3 = (x: number) => +x.toPrecision(3);
 
+const ID_NAME = /(^|_)(id|key|uuid|guid)$|Id$/;
+
+/** A unique integer column named like an id, or forming a dense sequence (max - min ≈ count). */
+export function isIdentifier(c: ColumnProfile, rows: number): boolean {
+  const nn = rows - c.nulls;
+  if (c.kind !== "integer" || nn < 2 || c.distinct !== nn) return false;
+  if (ID_NAME.test(c.name)) return true;
+  return typeof c.min === "number" && typeof c.max === "number" && c.max - c.min + 1 <= nn * 1.5;
+}
+
 /** Population stability index between two categorical distributions (0 = same; > 0.25 = big shift). */
 export function psi(base: Map<string, number>, current: Map<string, number>): number {
   const eps = 1e-4;
@@ -129,8 +139,8 @@ export async function diffSnapshots(engine: Engine, base: string, current: strin
         sql: `SELECT ${col}, count(*) FROM {{${current}}} GROUP BY 1 ORDER BY 2 DESC LIMIT 10`,
       });
 
-    // a unique integer column is an identifier (it grows by design), not a measure
-    const identifier = b.kind === "integer" && b.distinct === B.rows - b.nulls && B.rows > 1;
+    // an identifier grows by design, so its distribution is not a measure worth comparing
+    const identifier = isIdentifier(b, B.rows);
     if (isNum(b) && isNum(c) && !identifier) {
       const k = detectScale(b.median ?? NaN, c.median ?? NaN);
       if (k !== undefined) {

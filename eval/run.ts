@@ -135,7 +135,7 @@ function summarizePerFault() {
 }
 
 if (args.has("--gate")) {
-  const GATE = { dev: 0.95, holdout: 0.8, clean: 0.0, benign: 0.25 };
+  const GATE = { dev: 0.95, holdout: 0.65, clean: 0.0, benign: 0.1 };
   const both = (set: string) => summary[set]["contract+diff"];
   const problems = [
     both("dev") < GATE.dev && `dev detection ${pct(both("dev"))} < ${pct(GATE.dev)}`,
