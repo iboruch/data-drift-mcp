@@ -1,0 +1,133 @@
+{
+  "seeds": 8,
+  "summary": {
+    "clean": {
+      "pipeline": 0,
+      "contract": 0,
+      "diff": 0,
+      "contract+diff": 0
+    },
+    "dev": {
+      "pipeline": 0.4,
+      "contract": 0.7333333333333333,
+      "diff": 0.9333333333333333,
+      "contract+diff": 1
+    },
+    "holdout": {
+      "pipeline": null,
+      "contract": null,
+      "diff": null,
+      "contract+diff": null
+    },
+    "benign": {
+      "pipeline": null,
+      "contract": null,
+      "diff": null,
+      "contract+diff": null
+    }
+  },
+  "perFault": {
+    "clean": {
+      "clean": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 0,
+        "contract+diff": 0
+      }
+    },
+    "dev": {
+      "unit_change": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "timezone_shift": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "duplicate_delivery": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 0,
+        "contract+diff": 1
+      },
+      "broken_join": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "new_status": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "enum_case": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "stray_strings": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "column_renamed": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "truncated_load": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "replayed_file": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "zero_amounts": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "signed_refunds": {
+        "pipeline": 0,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "currency_default": {
+        "pipeline": 0,
+        "contract": 0,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "column_dropped": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      },
+      "date_format": {
+        "pipeline": 1,
+        "contract": 1,
+        "diff": 1,
+        "contract+diff": 1
+      }
+    },
+    "holdout": {},
+    "benign": {}
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "data-drift-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI agents profile, query and sanity-check local data files (CSV, Parquet, JSON) with DuckDB: data contracts, snapshot diffs and silent-break detection, with a measured eval.",
+  "license": "MIT",
+  "author": "Igor Boruch",
+  "type": "module",
+  "bin": {
+    "data-drift-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skill/SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "eval": "tsx eval/run.ts",
+    "eval:gate": "tsx eval/run.ts --gate",
+    "prepublishOnly": "npm run typecheck && npm test && npm run eval:gate && npm run build"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "^2.0.1-r.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vitest": "^3.2.7"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "duckdb",
+    "data-quality",
+    "data-contracts",
+    "data-engineering",
+    "schema-drift",
+    "data-observability",
+    "claude-code",
+    "ai-agents",
+    "parquet",
+    "csv"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iboruch/data-drift-mcp.git"
+  },
+  "homepage": "https://github.com/iboruch/data-drift-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/iboruch/data-drift-mcp/issues"
+  }
+}
