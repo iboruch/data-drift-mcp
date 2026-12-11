@@ -3,3 +3,4 @@ dist
 eval/.work
 .data-drift
 *.log
+.agensi

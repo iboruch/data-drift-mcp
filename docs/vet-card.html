@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0b0e14;font-family:"Segoe UI",system-ui,sans-serif;color:#e6edf3}
+.card{width:1200px;height:627px;box-sizing:border-box;padding:48px 64px}
+.kicker{letter-spacing:.12em;color:#8b949e;font-size:18px}
+h1{font-size:38px;margin:12px 0 26px}
+.term{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:22px 26px;font-family:Consolas,"Cascadia Mono",monospace;font-size:19px;line-height:1.6;white-space:pre-wrap}
+.p{color:#8b949e}.q{color:#79c0ff}.err{color:#ff7b72;font-weight:700}.bad{color:#f0883e}.info{color:#8b949e}
+</style></head><body><div class="card">
+<div class="kicker">DATA-DRIFT-MCP · REAL OUTPUT ON THE BUNDLED EXAMPLE</div>
+<h1>The query runs fine. The numbers are wrong.</h1>
+<div class="term"><span class="p">&gt; query</span> <span class="q">SELECT sum(amount_cents)/100 FROM {{orders/2026-12-10.csv}}</span>
+<span class="bad">930.43</span>   <span class="p">(Dec 9: 124,660, so a "99% revenue drop")</span>
+
+<span class="p">&gt; vet_dataset</span> <span class="q">orders/2026-12-10.csv, previous: orders/2026-12-09.csv</span>
+1 problem found. Do not trust numbers from this data until they are explained.
+<span class="err">[ERROR] scale_change (amount_cents): median 4410 → 43.2</span>
+        values are about ×0.01 what they were. Unit change (cents ↔ euros)?
+<span class="info">[INFO]  type BIGINT → DOUBLE · 1515 rows vs 2051 (×0.74)</span></div>
+</div></body></html>
